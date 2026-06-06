@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  --font-cormorant: var(--font-cormorant);
+  --font-inter: var(--font-inter);
+  --color-ivory: #f5f0e8;
+  --color-champagne: #e8dcc8;
+  --color-teal: #07879b;
+  --color-teal-light: #89b9c0;
+  --color-navy: #005675;
+  --color-charcoal: #0d0d0d;
+  --color-surface: #111214;
+}
+
+@layer base {
+  :root {
+    --teal: #07879b;
+    --teal-light: #89b9c0;
+    --navy: #005675;
+    --navy-deep: #003a50;
+    --ivory: #f5f0e8;
+    --champagne: #e8dcc8;
+    --charcoal: #0d0d0d;
+    --surface: #111214;
+    --surface-card: #17191c;
+    --border: rgba(135, 185, 192, 0.18);
+    --text-muted: #7a848a;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--charcoal);
+    color: var(--ivory);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: var(--teal);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--teal);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+/* ── Utility tokens ────────────────────────────────────── */
+@layer utilities {
+  .text-ivory   { color: var(--ivory); }
+  .text-champagne { color: var(--champagne); }
+  .text-teal    { color: var(--teal); }
+  .text-muted   { color: var(--text-muted); }
+
+  .bg-surface   { background-color: var(--surface); }
+  .bg-card      { background-color: var(--surface-card); }
+  .bg-navy      { background-color: var(--navy); }
+
+  .border-teal  { border-color: var(--teal); }
+  .border-subtle { border-color: var(--border); }
+
+  .section-pad  { padding-block: 7rem; }
+  .section-pad-sm { padding-block: 4rem; }
+
+  /* Reveal animation */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Masonry-style grid */
+  .gallery-grid {
+    columns: 2;
+    column-gap: 0.75rem;
+  }
+  @media (min-width: 768px) {
+    .gallery-grid { columns: 3; column-gap: 1rem; }
+  }
+  @media (min-width: 1280px) {
+    .gallery-grid { columns: 4; column-gap: 1.25rem; }
+  }
+  .gallery-item {
+    break-inside: avoid;
+    margin-bottom: 0.75rem;
+  }
+  @media (min-width: 768px) { .gallery-item { margin-bottom: 1rem; } }
+  @media (min-width: 1280px) { .gallery-item { margin-bottom: 1.25rem; } }
+}
