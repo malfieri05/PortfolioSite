@@ -3,9 +3,7 @@
 import { useEffect, useState } from "react";
 
 const links = [
-  { label: "Reel", href: "#reel" },
   { label: "Portfolio", href: "#portfolio" },
-  { label: "About", href: "#about" },
   { label: "Credits", href: "#credits" },
   { label: "Contact", href: "#contact" },
 ];
@@ -34,7 +32,7 @@ export default function Nav() {
           href="#reel"
           className="font-[family-name:var(--font-cormorant)] text-xl md:text-2xl tracking-[0.18em] text-ivory uppercase font-light"
         >
-          Michael Alfieri
+          Michael V. Alfieri
         </a>
 
         {/* Desktop links */}

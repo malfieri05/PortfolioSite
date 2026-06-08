@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
-import { person, bio } from "@/lib/portfolio-data";
+import { person, profileStatsPages } from "@/lib/portfolio-data";
 
 export default function AboutSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -57,7 +57,7 @@ export default function AboutSection() {
                 About
               </p>
               <h2 className="font-[family-name:var(--font-cormorant)] text-[clamp(2.5rem,4vw,3.8rem)] font-light text-ivory leading-tight mb-8">
-                The Talent
+                Michael
               </h2>
               <div className="w-12 h-[1px] bg-[#07879b] mb-8" />
             </div>
@@ -68,7 +68,7 @@ export default function AboutSection() {
 
             {/* Stat grid */}
             <div className="reveal grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-5" style={{ transitionDelay: "160ms" }}>
-              {bio.map((item) => (
+              {profileStatsPages.flatMap((page) => page.stats).map((item) => (
                 <div key={item.label} className="border-t border-[rgba(135,185,192,0.18)] pt-4">
                   <span className="block font-[family-name:var(--font-inter)] text-[9px] tracking-[0.25em] uppercase text-[#07879b] mb-1">
                     {item.label}

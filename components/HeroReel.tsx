@@ -1,90 +1,186 @@
 "use client";
 
-import { useRef, useEffect } from "react";
+import { useState } from "react";
+import Image from "next/image";
+import { person, profileStatsPages } from "@/lib/portfolio-data";
 
-export default function HeroReel() {
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  useEffect(() => {
-    const v = videoRef.current;
-    if (!v) return;
-    v.play().catch(() => {
-      // Autoplay blocked — user must interact first; poster handles it gracefully
-    });
-  }, []);
-
+function ContactCard({
+  label,
+  name,
+  subtitle,
+  email,
+  phone,
+}: {
+  label: string;
+  name: string;
+  subtitle: string;
+  email: string;
+  phone: string;
+}) {
   return (
-    <section
-      id="reel"
-      className="relative min-h-screen flex flex-col items-center justify-end overflow-hidden bg-[#0a0a0a]"
-    >
-      {/* Full-bleed video */}
-      <video
-        ref={videoRef}
-        src="/video/slowmo.mov"
-        poster="/images/headshot.jpg"
-        muted
-        loop
-        playsInline
-        preload="auto"
-        className="absolute inset-0 w-full h-full object-cover"
-        aria-label="Michael Alfieri featured slow-motion reel"
-      />
+    <div className="h-full p-6 border border-[rgba(135,185,192,0.18)] bg-[#17191c]">
+      <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-5 sm:items-end h-full">
+        <div>
+          <p className="font-[family-name:var(--font-inter)] text-[9px] tracking-[0.3em] uppercase text-[#07879b] mb-3">
+            {label}
+          </p>
+          <p className="font-[family-name:var(--font-cormorant)] text-2xl text-ivory font-medium leading-snug">
+            {name}
+          </p>
+          <p className="font-[family-name:var(--font-inter)] text-xs text-[#7a848a] mt-1">
+            {subtitle}
+          </p>
+        </div>
 
-      {/* Cinematic gradient vignette */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            "linear-gradient(to bottom, rgba(13,13,13,0.35) 0%, transparent 30%, transparent 55%, rgba(13,13,13,0.85) 85%, #0d0d0d 100%)",
-        }}
-      />
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(ellipse at center, transparent 40%, rgba(13,13,13,0.55) 100%)",
-        }}
-      />
-
-      {/* Hero copy */}
-      <div className="relative z-10 text-center px-6 pb-20 md:pb-28">
-        <p
-          className="font-[family-name:var(--font-inter)] text-[10px] md:text-xs tracking-[0.35em] uppercase text-[#89b9c0] mb-4 md:mb-6"
-        >
-          Actor &nbsp;·&nbsp; Model &nbsp;·&nbsp; Los Angeles
-        </p>
-        <h1
-          className="font-[family-name:var(--font-cormorant)] text-[clamp(3.5rem,10vw,8rem)] leading-[0.92] font-light tracking-[0.04em] text-ivory"
-        >
-          Michael
-          <br />
-          <em className="not-italic font-extralight italic opacity-90">
-            V. Alfieri
-          </em>
-        </h1>
-        <div className="mt-8 md:mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <div className="space-y-2 sm:text-right">
           <a
-            href="#portfolio"
-            className="inline-block px-8 py-3 border border-[rgba(245,240,232,0.5)] text-ivory text-xs tracking-[0.25em] uppercase font-[family-name:var(--font-inter)] hover:bg-ivory hover:text-[#0d0d0d] transition-all duration-300"
+            href={`mailto:${email}`}
+            className="block font-[family-name:var(--font-inter)] text-xs text-[#a8b0b5] hover:text-[#89b9c0] transition-colors"
           >
-            View Portfolio
+            {email}
           </a>
           <a
-            href="#contact"
-            className="inline-block px-8 py-3 bg-[#07879b] text-white text-xs tracking-[0.25em] uppercase font-[family-name:var(--font-inter)] hover:bg-[#005675] transition-all duration-300"
+            href={`tel:${phone.replace(/[^+\d]/g, "")}`}
+            className="block font-[family-name:var(--font-cormorant)] text-xl text-ivory hover:text-[#89b9c0] transition-colors"
           >
-            Get in Touch
+            {phone}
           </a>
         </div>
       </div>
+    </div>
+  );
+}
 
-      {/* Scroll indicator */}
-      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 opacity-60">
-        <span className="font-[family-name:var(--font-inter)] text-[9px] tracking-[0.3em] uppercase text-ivory">
-          Scroll
-        </span>
-        <div className="w-[1px] h-8 bg-ivory/40 animate-pulse" />
+export default function HeroReel() {
+  const [statsPage, setStatsPage] = useState(0);
+  const pageCount = profileStatsPages.length;
+
+  const goToPrevStatsPage = () => {
+    setStatsPage((current) => (current === 0 ? pageCount - 1 : current - 1));
+  };
+
+  const goToNextStatsPage = () => {
+    setStatsPage((current) => (current === pageCount - 1 ? 0 : current + 1));
+  };
+
+  return (
+    <section id="reel" className="bg-[#111214] pt-20 md:pt-24 pb-8">
+      <div className="max-w-7xl mx-auto px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 xl:gap-24 items-start">
+          <div className="relative flex justify-center">
+            <div className="relative w-full max-w-[340px] aspect-[828/1243] overflow-hidden">
+              <Image
+                src="/images/headshot.jpg"
+                alt="Michael V. Alfieri headshot"
+                fill
+                priority
+                className="object-cover object-center"
+                sizes="(max-width: 1024px) 100vw, 50vw"
+              />
+              <div className="absolute inset-4 border border-[#07879b]/30 pointer-events-none" />
+            </div>
+          </div>
+
+          <div>
+            <p className="font-[family-name:var(--font-inter)] text-[10px] tracking-[0.35em] uppercase text-[#07879b] mb-3">
+              About
+            </p>
+            <h1 className="font-[family-name:var(--font-cormorant)] text-[clamp(2.5rem,4vw,3.8rem)] font-light text-ivory leading-tight mb-6">
+              Michael
+            </h1>
+            <div className="w-12 h-[1px] bg-[#07879b] mb-6" />
+
+            <p className="font-[family-name:var(--font-inter)] text-sm leading-[1.7] text-[#a8b0b5] mb-8">
+              {person.statement}
+            </p>
+
+            <div
+              className="flex items-center justify-center gap-3 mb-4"
+              aria-label="Measurements pages"
+            >
+              <button
+                type="button"
+                onClick={goToPrevStatsPage}
+                aria-label="Previous measurements page"
+                className="flex h-8 w-8 items-center justify-center rounded-full border border-[rgba(135,185,192,0.28)] text-[#89b9c0] hover:text-ivory hover:border-[rgba(245,240,232,0.35)] transition-all duration-300"
+              >
+                ←
+              </button>
+              <p className="min-w-[132px] text-center font-[family-name:var(--font-inter)] text-[11px] tracking-[0.32em] uppercase text-[#07879b] transition-opacity duration-300">
+                {statsPage === 0 ? "Measurements" : "Profile"}
+              </p>
+              <button
+                type="button"
+                onClick={goToNextStatsPage}
+                aria-label="Next measurements page"
+                className="flex h-8 w-8 items-center justify-center rounded-full border border-[rgba(135,185,192,0.28)] text-[#89b9c0] hover:text-ivory hover:border-[rgba(245,240,232,0.35)] transition-all duration-300"
+              >
+                →
+              </button>
+            </div>
+
+            <div className="overflow-hidden">
+              <div
+                className="flex transition-transform duration-500 ease-in-out"
+                style={{ transform: `translateX(-${statsPage * 100}%)` }}
+              >
+                {profileStatsPages.map((page) => (
+                  <div
+                    key={page.title}
+                    className="w-full shrink-0 grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-4"
+                    aria-hidden={profileStatsPages[statsPage].title !== page.title}
+                  >
+                    {page.stats.map((item) => (
+                      <div key={item.label} className="border-t border-[rgba(135,185,192,0.18)] pt-3">
+                        <span className="block font-[family-name:var(--font-inter)] text-[9px] md:text-[10px] tracking-[0.25em] uppercase text-[#07879b] mb-1">
+                          {item.label}
+                        </span>
+                        <span className="font-[family-name:var(--font-cormorant)] text-[1.4rem] md:text-[1.5rem] leading-tight text-ivory font-medium">
+                          {item.value}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-12 xl:gap-24 items-stretch">
+          <ContactCard
+            label="Direct Contact"
+            name={person.name}
+            subtitle={`${person.location} / ${person.secondaryLocation}`}
+            email={person.email}
+            phone={person.phone}
+          />
+          <ContactCard
+            label="Representation"
+            name={person.agent.name}
+            subtitle={person.agent.agency}
+            email={person.agent.email}
+            phone={person.agent.phone}
+          />
+        </div>
+
+        <div className="mt-7 flex justify-center">
+          <a
+            href="#portfolio"
+            className="inline-block px-8 py-3 bg-[#07879b] text-white text-xs tracking-[0.25em] uppercase font-[family-name:var(--font-inter)] hover:bg-[#005675] transition-all duration-300"
+          >
+            View Portfolio
+          </a>
+        </div>
+
+        <div className="mt-5 flex flex-col items-center gap-2 animate-pulse">
+          <span className="font-[family-name:var(--font-inter)] text-[10px] tracking-[0.3em] uppercase text-[#7a848a]">
+            Scroll
+          </span>
+          <span className="text-[#89b9c0] text-lg leading-none" aria-hidden="true">
+            ↓
+          </span>
+        </div>
       </div>
     </section>
   );

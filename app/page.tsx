@@ -1,7 +1,6 @@
 import Nav from "@/components/Nav";
 import HeroReel from "@/components/HeroReel";
 import GallerySection from "@/components/GallerySection";
-import AboutSection from "@/components/AboutSection";
 import CreditsSection from "@/components/CreditsSection";
 import ResumeSection from "@/components/ResumeSection";
 import ContactSection from "@/components/ContactSection";
@@ -13,7 +12,6 @@ export default function Home() {
       <Nav />
       <HeroReel />
       <GallerySection />
-      <AboutSection />
       <CreditsSection />
       <ResumeSection />
       <ContactSection />

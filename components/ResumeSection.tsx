@@ -41,7 +41,7 @@ export default function ResumeSection() {
               Resume
             </h2>
             <p className="font-[family-name:var(--font-inter)] text-xs text-[#7a848a] mt-2 max-w-xs leading-[1.7]">
-              Industry-formatted acting and modeling resume available for immediate download.
+              Acting and modeling resume available to download.
             </p>
           </div>
 
@@ -51,8 +51,22 @@ export default function ResumeSection() {
                 key={f.href}
                 href={f.href}
                 download
-                className="inline-block px-7 py-3 border border-[rgba(245,240,232,0.4)] text-ivory text-xs tracking-[0.2em] uppercase font-[family-name:var(--font-inter)] hover:bg-ivory hover:text-[#0d0d0d] transition-all duration-300 whitespace-nowrap"
+                className="inline-flex items-center gap-2.5 px-7 py-3 border border-[rgba(245,240,232,0.4)] text-ivory text-xs tracking-[0.2em] uppercase font-[family-name:var(--font-inter)] hover:bg-ivory hover:text-[#0d0d0d] transition-all duration-300 whitespace-nowrap"
               >
+                <svg
+                  aria-hidden="true"
+                  className="w-3.5 h-3.5 shrink-0"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M12 3v12" />
+                  <path d="m7 10 5 5 5-5" />
+                  <path d="M5 21h14" />
+                </svg>
                 {f.label}
               </a>
             ))}

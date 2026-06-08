@@ -3,26 +3,49 @@ export const person = {
   nameShort: "Michael Alfieri",
   title: "Actor & Model",
   location: "Los Angeles, CA",
+  secondaryLocation: "Portland, OR",
   phone: "(503) 764-5097",
   email: "malfieri05@gmail.com",
   agent: {
     name: "Alice Kim Cowell",
     agency: "ReFresh Talent Agency",
+    email: "alice@refreshtalent.com",
+    phone: "(949) 427-3955",
   },
   statement:
     "Los Angeles based model and actor with television, commercial, e-commerce, and film experience. Retired professional football player with a natural athletic presence, strong on-camera comfort, and experience taking direction in production environments.",
   union: "Non-Union",
 };
 
-export const bio = [
-  { label: "Height", value: "6′1″" },
-  { label: "Weight", value: "193 lbs" },
-  { label: "Build", value: "Athletic / Toned" },
-  { label: "Eyes", value: "Green" },
-  { label: "Hair", value: "Black" },
-  { label: "Playing Age", value: "18 – 30" },
-  { label: "Ethnicity", value: "White / European Descent" },
-  { label: "Union", value: "Non-Union" },
+export const profileStatsPages = [
+  {
+    title: "Sizing",
+    stats: [
+      { label: "Height", value: "6′1″" },
+      { label: "Weight", value: "190 lbs" },
+      { label: "Chest", value: "40″" },
+      { label: "Waist", value: "33″" },
+      { label: "Hips", value: "39″" },
+      { label: "Inseam", value: "32″" },
+      { label: "Neck", value: "16½″" },
+      { label: "Sleeve", value: "34″" },
+      { label: "Shoe", value: "11" },
+    ],
+  },
+  {
+    title: "Profile",
+    stats: [
+      { label: "Build", value: "Athletic / Toned" },
+      { label: "Shirt", value: "L" },
+      { label: "Jacket", value: "32L" },
+      { label: "Suit", value: "40L" },
+      { label: "Eyes", value: "Green" },
+      { label: "Hair", value: "Black" },
+      { label: "Playing Age", value: "18 – 30" },
+      { label: "Ethnicity", value: "White" },
+      { label: "Union", value: "Non-Union" },
+    ],
+  },
 ];
 
 export const credits = [
@@ -96,9 +119,5 @@ export const resumeFiles = [
   {
     label: "Acting & Modeling Resume",
     href: "/resume/Michael_V_Alfieri_Model_Acting_Resume.pdf",
-  },
-  {
-    label: "Acting Resume",
-    href: "/resume/Michael_V_Alfieri_Acting_Resume.pdf",
   },
 ];

@@ -52,21 +52,8 @@ export default function ContactSection() {
           </div>
 
           <div className="space-y-6">
-            {/* Agent */}
-            <div className="reveal border-t border-[rgba(135,185,192,0.14)] pt-6" style={{ transitionDelay: "80ms" }}>
-              <span className="font-[family-name:var(--font-inter)] text-[9px] tracking-[0.3em] uppercase text-[#07879b] block mb-2">
-                Represented By
-              </span>
-              <p className="font-[family-name:var(--font-cormorant)] text-2xl text-ivory">
-                {person.agent.name}
-              </p>
-              <p className="font-[family-name:var(--font-inter)] text-xs text-[#7a848a] mt-0.5">
-                {person.agent.agency}
-              </p>
-            </div>
-
             {/* Direct */}
-            <div className="reveal border-t border-[rgba(135,185,192,0.14)] pt-6" style={{ transitionDelay: "160ms" }}>
+            <div className="reveal border-t border-[rgba(135,185,192,0.14)] pt-6" style={{ transitionDelay: "80ms" }}>
               <span className="font-[family-name:var(--font-inter)] text-[9px] tracking-[0.3em] uppercase text-[#07879b] block mb-4">
                 Direct Contact
               </span>
@@ -76,7 +63,7 @@ export default function ContactSection() {
                   className="flex items-center gap-4 group"
                   aria-label={`Email ${person.email}`}
                 >
-                  <span className="font-[family-name:var(--font-inter)] text-[10px] tracking-[0.2em] uppercase text-[#4a5a60] w-14">
+                  <span className="font-[family-name:var(--font-inter)] text-[10px] tracking-[0.2em] uppercase text-[#4a5a60] w-36 shrink-0">
                     Email
                   </span>
                   <span className="font-[family-name:var(--font-cormorant)] text-xl text-[#a8b0b5] group-hover:text-[#89b9c0] transition-colors duration-200">
@@ -88,7 +75,7 @@ export default function ContactSection() {
                   className="flex items-center gap-4 group"
                   aria-label={`Call ${person.phone}`}
                 >
-                  <span className="font-[family-name:var(--font-inter)] text-[10px] tracking-[0.2em] uppercase text-[#4a5a60] w-14">
+                  <span className="font-[family-name:var(--font-inter)] text-[10px] tracking-[0.2em] uppercase text-[#4a5a60] w-36 shrink-0">
                     Phone
                   </span>
                   <span className="font-[family-name:var(--font-cormorant)] text-xl text-[#a8b0b5] group-hover:text-[#89b9c0] transition-colors duration-200">
@@ -96,24 +83,61 @@ export default function ContactSection() {
                   </span>
                 </a>
                 <div className="flex items-center gap-4">
-                  <span className="font-[family-name:var(--font-inter)] text-[10px] tracking-[0.2em] uppercase text-[#4a5a60] w-14">
+                  <span className="font-[family-name:var(--font-inter)] text-[10px] tracking-[0.2em] uppercase text-[#4a5a60] w-36 shrink-0">
                     Base
                   </span>
                   <span className="font-[family-name:var(--font-cormorant)] text-xl text-[#a8b0b5]">
                     {person.location}
                   </span>
                 </div>
+                <div className="flex items-center gap-4">
+                  <span className="font-[family-name:var(--font-inter)] text-[10px] tracking-[0.2em] uppercase text-[#4a5a60] w-36 shrink-0">
+                    Secondary Location
+                  </span>
+                  <span className="font-[family-name:var(--font-cormorant)] text-xl text-[#a8b0b5]">
+                    {person.secondaryLocation}
+                  </span>
+                </div>
               </div>
             </div>
 
-            {/* CTA */}
-            <div className="reveal pt-4" style={{ transitionDelay: "240ms" }}>
-              <a
-                href={`mailto:${person.email}`}
-                className="inline-block px-10 py-4 bg-[#07879b] text-white text-xs tracking-[0.25em] uppercase font-[family-name:var(--font-inter)] hover:bg-[#005675] transition-all duration-300"
-              >
-                Send Inquiry
-              </a>
+            {/* Agent */}
+            <div className="reveal border-t border-[rgba(135,185,192,0.14)] pt-6" style={{ transitionDelay: "160ms" }}>
+              <span className="font-[family-name:var(--font-inter)] text-[9px] tracking-[0.3em] uppercase text-[#07879b] block mb-4">
+                Represented By
+              </span>
+              <p className="font-[family-name:var(--font-cormorant)] text-2xl text-ivory">
+                {person.agent.name}
+              </p>
+              <p className="font-[family-name:var(--font-inter)] text-xs text-[#7a848a] mt-0.5 mb-4">
+                {person.agent.agency}
+              </p>
+              <div className="space-y-3">
+                <a
+                  href={`mailto:${person.agent.email}`}
+                  className="flex items-center gap-4 group"
+                  aria-label={`Email ${person.agent.email}`}
+                >
+                  <span className="font-[family-name:var(--font-inter)] text-[10px] tracking-[0.2em] uppercase text-[#4a5a60] w-36 shrink-0">
+                    Email
+                  </span>
+                  <span className="font-[family-name:var(--font-cormorant)] text-xl text-[#a8b0b5] group-hover:text-[#89b9c0] transition-colors duration-200">
+                    {person.agent.email}
+                  </span>
+                </a>
+                <a
+                  href={`tel:${person.agent.phone.replace(/[^+\d]/g, "")}`}
+                  className="flex items-center gap-4 group"
+                  aria-label={`Call ${person.agent.phone}`}
+                >
+                  <span className="font-[family-name:var(--font-inter)] text-[10px] tracking-[0.2em] uppercase text-[#4a5a60] w-36 shrink-0">
+                    Phone
+                  </span>
+                  <span className="font-[family-name:var(--font-cormorant)] text-xl text-[#a8b0b5] group-hover:text-[#89b9c0] transition-colors duration-200">
+                    {person.agent.phone}
+                  </span>
+                </a>
+              </div>
             </div>
           </div>
         </div>
