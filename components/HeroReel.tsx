@@ -102,7 +102,7 @@ export default function HeroReel() {
                 type="button"
                 onClick={goToPrevStatsPage}
                 aria-label="Previous measurements page"
-                className="flex h-8 w-8 items-center justify-center rounded-full border border-[rgba(135,185,192,0.28)] text-[#89b9c0] hover:text-ivory hover:border-[rgba(245,240,232,0.35)] transition-all duration-300"
+                className="flex h-8 w-8 items-center justify-center border border-[rgba(135,185,192,0.28)] text-[#89b9c0] hover:text-ivory hover:border-[rgba(245,240,232,0.35)] transition-all duration-300"
               >
                 ←
               </button>
@@ -113,7 +113,7 @@ export default function HeroReel() {
                 type="button"
                 onClick={goToNextStatsPage}
                 aria-label="Next measurements page"
-                className="flex h-8 w-8 items-center justify-center rounded-full border border-[rgba(135,185,192,0.28)] text-[#89b9c0] hover:text-ivory hover:border-[rgba(245,240,232,0.35)] transition-all duration-300"
+                className="flex h-8 w-8 items-center justify-center border border-[rgba(135,185,192,0.28)] text-[#89b9c0] hover:text-ivory hover:border-[rgba(245,240,232,0.35)] transition-all duration-300"
               >
                 →
               </button>
@@ -164,14 +164,7 @@ export default function HeroReel() {
           />
         </div>
 
-        <div className="mt-7 flex justify-center">
-          <a
-            href="#portfolio"
-            className="inline-block px-8 py-3 bg-[#07879b] text-white text-xs tracking-[0.25em] uppercase font-[family-name:var(--font-inter)] hover:bg-[#005675] transition-all duration-300"
-          >
-            View Portfolio
-          </a>
-        </div>
+        <div className="mt-7 h-12" aria-hidden="true" />
 
         <div className="mt-5 flex flex-col items-center gap-2 animate-pulse">
           <span className="font-[family-name:var(--font-inter)] text-[10px] tracking-[0.3em] uppercase text-[#7a848a]">

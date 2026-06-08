@@ -106,7 +106,7 @@ export default function GallerySection() {
     <section
       id="portfolio"
       ref={sectionRef}
-      className="bg-[#0d0d0d] pt-12 pb-28 md:pt-16 md:pb-32"
+      className="bg-[#111214] pt-12 pb-28 md:pt-16 md:pb-32"
     >
       <div className="max-w-7xl mx-auto px-6">
         {/* Heading */}
